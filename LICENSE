@@ -1,0 +1,133 @@
+HotKit End User License Agreement
+
+Copyright (c) 2026 Obroom. All rights reserved.
+
+This agreement ("Agreement") governs HotKit ("the Software"), distributed as binaries
+through https://hotkit.app and https://github.com/obroom/hotkit. The Software is
+proprietary and is licensed, not sold. Its source code is not published.
+
+By downloading, installing or using the Software you accept this Agreement. If you do not
+accept it, do not use the Software.
+
+1. Definitions
+
+   "Licence" means a paid licence purchased from us or our authorised reseller and
+   identified by a licence key.
+
+   "Trial" means the free evaluation period that the Software offers, as described in
+   section 2.
+
+2. Free trial
+
+   Subject to this Agreement, we grant you a personal, non-exclusive, non-transferable,
+   revocable licence to install and use the Software free of charge for evaluation, for
+   30 days from the day you start the trial in the Software, or until the end date the
+   Software shows. Each computer may have one trial. The trial may be used for any purpose,
+   including commercial purposes.
+
+3. Paid Licences
+
+   (a) After the trial ends, continued use of the Software requires a Licence. This applies
+       equally to personal and commercial use.
+   (b) A Licence is issued to one named person (the email address in the licence key) and
+       may be used only by that person.
+   (c) The number of computers and the versions and updates covered by a Licence are as
+       stated at the time of purchase.
+   (d) A Licence may not be transferred without our prior written consent.
+
+4. Licence keys
+
+   Activating a licence key or starting a trial connects once to our licence server, which
+   binds the activation to that computer; after that the Software checks the licence
+   offline. The purchase email address is encoded in the licence and shown in the Software.
+   You may not share, publish, sell, or let more people or computers use a licence key
+   than the Licence covers. We may block licence keys that have been shared,
+   published, obtained fraudulently or refunded, in future versions of the Software,
+   without refund.
+
+5. Distribution
+
+   You may not redistribute, sell, rent, lend, sublicense, host or bundle the Software, or
+   offer it for download, without our prior written permission. You may share links to the
+   official download sources named above.
+
+6. Restrictions
+
+   You may not:
+   - reverse engineer, decompile, disassemble or modify the Software, except to the extent
+     applicable law expressly permits this despite this restriction;
+   - circumvent, disable or interfere with licence checks, activation or trial limits, or
+     feature restrictions;
+   - remove or alter copyright, licence or other notices;
+   - use the name "HotKit" or its logo without our permission; or
+   - use the Software for any unlawful purpose.
+
+7. Updates, support and changes
+
+   Licence holders receive support by email at support@hotkit.app. The updates included
+   with a Licence are as stated at the time of purchase.
+
+   We may add, change or remove features in future versions. A version you have installed
+   is not changed until you update it. Online services used by the Software, such as the
+   update check and the licence server, may change or be discontinued.
+
+8. What the Software does on your computer
+
+   The Software acts on your behalf: it simulates keystrokes and mouse input, pastes text
+   into other programs, moves and closes windows, starts programs, and can end processes
+   and release file locks held by other programs. Scripts and commands you configure run
+   with your own privileges. You are responsible for the actions you configure and
+   perform, and for keeping backups.
+
+9. No warranty; limitation of liability
+
+   The Software is provided "as is", without warranty of any kind, express or implied,
+   including merchantability, fitness for a particular purpose and non-infringement.
+   To the maximum extent permitted by law, we are not liable for any indirect, incidental,
+   special or consequential damages, or for loss of data, profits or business, however
+   caused. Our total liability for any claim is limited to the amount you paid us for the
+   Licence in the twelve months before the claim, or zero if you paid nothing.
+
+10. Termination
+
+   This Agreement and any Licence end automatically if you breach this Agreement, without
+   refund. You must then stop using the Software and delete all copies. Sections 4 to 11
+   and 13 survive termination.
+
+11. Repository contents and contributions
+
+   The documentation, example scripts and type definitions published in the repository
+   https://github.com/obroom/hotkit may be copied and modified only for using or
+   extending HotKit.
+
+   By submitting a contribution to us (for example a script, documentation or a suggested
+   change), you grant us a perpetual, worldwide, irrevocable, royalty-free right to use,
+   modify, distribute and sublicense it as part of or together with HotKit, including in
+   paid editions, and you confirm that you have the right to grant it.
+
+12. Changes to this Agreement
+
+   We may change this Agreement. Each release includes the Agreement that applies to it.
+   Continuing to use an updated version means you accept its Agreement.
+
+13. Governing law
+
+   This Agreement is governed by the laws of the place where the licensor is established,
+   and its courts have exclusive jurisdiction over any dispute arising from it.
+
+14. General
+
+   (a) No waiver. If we do not enforce a provision, or make an exception for someone, we do
+       not give up the right to enforce it later or against anyone else.
+   (b) Exceptions. We may, at our discretion, offer free or discounted Licences or other
+       exceptions to particular users or groups (for example students, teachers or
+       non-profit organisations). Doing so creates no obligation towards anyone else.
+   (c) Prices. We may change prices and editions at any time. This does not affect Licences
+       already purchased.
+   (d) Transfer. We may transfer this Agreement and our rights under it, for example to a
+       successor of our business. You may not transfer yours without our written consent.
+   (e) If any provision is held unenforceable, the rest remains in effect. Headings are for
+       convenience only. This Agreement is the entire agreement between you and us about
+       the Software, unless a Licence purchase states otherwise.
+
+   Contact: support@hotkit.app
