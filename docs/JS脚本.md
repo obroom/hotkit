@@ -3,8 +3,6 @@
 HotKit 内置 JavaScript 引擎 (支持 ES2020 大部分语法), 让你写 JS 脚本扩展 HotKit。
 脚本**不用重启**: 改完存盘, 下次按键就生效。
 
-> 只有全功能版 (`HotKit-full.exe`) 带 JS 引擎, 精简版 (`HotKit-lite.exe`) 不支持脚本。
-
 ## 快速上手
 
 1. 找到脚本目录: `%APPDATA%\HotKit\scripts\` (Win+R 粘贴回车就能打开)。第一次运行任意 `run_script` 动作时 hotkit 会自动建出来
@@ -31,13 +29,14 @@ VS Code 会自动补全 26 个 API + 类型检查。
 - **跑完即全部释放**, 内存回到原来水平, 脚本不长期占用资源
 - **可以并发**: 快速连按几个脚本快捷键, 它们各自独立运行, 互不干扰; toast 同一时间只显示一个, 所以只看到最后那个
 - **脚本出错不影响 HotKit**: 只会弹 toast 报错
+- **按 Esc 停止**: 脚本在跑时按一下 Esc, 它在下一次等待 / 发按键 / 动鼠标 / 切窗口时停下, 提示「脚本已停止」。Esc 本身照常发给当前程序; 纯计算的死循环停不了
 
 性能影响 (实测):
 - 不跑脚本: 跟没有脚本功能时一样, 启动后 ~2.5MB 私有内存, 闲时 CPU 0%
 - 跑短脚本 (`toast("hi")`): 触发瞬间 内存 +3-5MB, 5 秒后回基线
 - 跑 lodash 大库: 触发瞬间 内存 +10-15MB, 5 秒后回基线
 
-## API 速查 (26 个 + 2 个上下文全局)
+## API 速查 (28 个 + 2 个上下文全局)
 
 ### 通知
 
@@ -55,6 +54,7 @@ VS Code 会自动补全 26 个 API + 类型检查。
 | API | 用途 |
 |---|---|
 | `sleep(ms)` | 阻塞等待, 最大 10000ms |
+| `wait_window(query, timeout_ms?)` | 等到有匹配的窗口出现并返回它 (同 `windows()` 的一项), 超时返回 `null`; 默认等 5000ms。`query` 是 exe 名 (如 `"notepad.exe"`) 或标题里的一段文字, 不分大小写 |
 
 ### 按键 / 剪贴板
 
@@ -79,6 +79,12 @@ VS Code 会自动补全 26 个 API + 类型检查。
 | `foreground_app()` | 前台 exe 名 (小写) |
 | `foreground_title()` | 前台窗口标题 |
 | `screen_size()` | 主屏分辨率 → `{width, height}` |
+
+### 窗口操作
+
+| API | 用途 |
+|---|---|
+| `activate(target)` | 把窗口切到前台 (最小化的先还原), 返回是否成功。`target` 是 `hwnd` 数字, 或 `wait_window` 那样的查询串 |
 
 ### 进程
 
@@ -186,8 +192,7 @@ if (r.status === 200) {
 // OBS 在跑 → 切到 OBS, 否则启动它
 let obs = windows().find(w => w.title.includes("OBS"));
 if (obs) {
-    // 切窗 (这里只 demo 检测; 真要切到指定 HWND 还需更多 API)
-    notify("OBS", "已运行: " + obs.title);
+    activate(obs.hwnd);
 } else {
     run("C:\\Program Files\\obs-studio\\bin\\64bit\\obs64.exe", "");
 }
@@ -343,9 +348,13 @@ toast("第 " + n + " 次按下");
 ```js
 // notepad_log.js — 打开记事本写一行
 run("notepad.exe", "");
-sleep(800);
-send_keys("时间戳: " + new Date().toISOString());
+let w = wait_window("notepad.exe");          // 等窗口真的出来, 不用猜 sleep 多久
+if (w && activate(w.hwnd)) {                 // 确认它在前台才往里打字
+    send_keys("时间戳: " + new Date().toISOString());
+}
 ```
+
+多步流程 (等窗口 → 切过去 → 按键 → 点击) 都照这个写: 每一步动手前先确认目标窗口在前台, 不在就不往下做, 免得按键和点击落到别的程序里。
 
 ### 5. 鼠标移动 + 点击
 
@@ -355,6 +364,17 @@ let s = screen_size();
 move_cursor(s.width - 100, s.height - 100);
 sleep(100);
 mouse_click("left");
+```
+
+点某个窗口里的固定位置: 用窗口左上角加偏移, 窗口挪了位置也点得准。
+
+```js
+// click_in_window.js — 点记事本窗口左上角往右 120、往下 80 的位置
+let w = wait_window("notepad.exe", 3000);
+if (w && activate(w.hwnd)) {
+    move_cursor(w.x + 120, w.y + 80);
+    mouse_click("left");
+}
 ```
 
 ### 6. 复杂数据持久化 (用 JSON.stringify)

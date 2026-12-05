@@ -94,9 +94,9 @@ declare global {
 
   // ────────────────────────── 窗口 / 进程枚举 ──────────────────────────
 
-  /** windows() 返回的每一项 */
+  /** windows() / wait_window() 返回的窗口 */
   interface WindowInfo {
-    /** Win32 HWND (数字, 给将来的窗口操作 API 用) */
+    /** Win32 HWND (数字, 可传给 activate) */
     hwnd: number;
     /** 窗口标题 */
     title: string;
@@ -209,6 +209,14 @@ declare global {
    */
   function sleep(ms: number): void;
 
+  /**
+   * 等到有匹配的窗口出现 (可见、有标题的顶层窗口), 返回最上面那个; 超时返回 null。
+   * `query` 是 exe 名 (如 "notepad.exe") 或标题里的一段文字, 不分大小写。
+   * `timeout_ms` 默认 5000。脚本在跑时按 Esc 会让它立刻停下。
+   * @example run("notepad.exe", ""); let w = wait_window("notepad.exe");
+   */
+  function wait_window(query: string, timeout_ms?: number): WindowInfo | null;
+
   // ────────────────────────── 按键 / 剪贴板 ──────────────────────────
 
   /**
@@ -253,6 +261,15 @@ declare global {
 
   /** 主显示器分辨率 (像素)。多显示器只返回主屏。 */
   function screen_size(): { width: number; height: number };
+
+  // ────────────────────────── 窗口操作 ──────────────────────────
+
+  /**
+   * 把窗口切到前台 (最小化的先还原)。`target` 是 hwnd 数字, 或 wait_window 那样的查询串。
+   * 返回它是否真的成了前台窗口; 往里发按键 / 点击之前先看这个返回值。
+   * @example if (activate("notepad.exe")) { send_keys("^n"); }
+   */
+  function activate(target: number | string): boolean;
 
   // ────────────────────────── 进程 ──────────────────────────
 
