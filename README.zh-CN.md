@@ -34,10 +34,7 @@
 
 ## 下载
 
-在 **[Releases](https://github.com/obroom/hotkit/releases)** 下载最新版：
-
-- `HotKit-full.exe` —— 全功能版，含 JS 脚本引擎
-- `HotKit-lite.exe` —— 精简版，不含 JS 脚本，体积更小
+在 **[Releases](https://github.com/obroom/hotkit/releases)** 下载最新的 `HotKit.exe`。
 
 要求 Windows 10 / 11，x64。单个 exe，不用安装；配置保存在 `%APPDATA%\HotKit\`。
 程序内置检查更新，有新版本时会提示。

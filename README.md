@@ -42,10 +42,7 @@ you save — no restart.
 
 ## Download
 
-Get the latest build from **[Releases](https://github.com/obroom/hotkit/releases)**:
-
-- `HotKit-full.exe` — full edition, with the JavaScript engine
-- `HotKit-lite.exe` — lite edition, without scripting, smaller
+Get the latest `HotKit.exe` from **[Releases](https://github.com/obroom/hotkit/releases)**.
 
 Windows 10 / 11, x64. A single exe, no installer; settings live in `%APPDATA%\HotKit\`.
 HotKit checks for updates and tells you when a new version is out.
