@@ -53,9 +53,8 @@ Get HotKit from **[hotkit.app](https://hotkit.app)** or **[Releases](https://git
 
 | | Mac | Windows |
 |---|---|---|
-| Status | Available now | Coming soon |
 | System | macOS 26 or later, Apple silicon | Windows 10 / 11, x64 |
-| Install | Open `HotKit-<version>.dmg` and drag HotKit to Applications | A single `HotKit.exe`, no installer |
+| Install | Open `HotKit-<version>.dmg` and drag HotKit to Applications | A single `HotKit.exe`, no installer. Windows may say "Windows protected your PC" the first time: click More info, then Run anyway |
 | Settings | `~/Library/Application Support/HotKit/` | `%APPDATA%\HotKit\` |
 
 The first time you run it on a Mac, HotKit walks you through two system permissions, Accessibility and Input

@@ -41,9 +41,8 @@
 
 | | Mac | Windows |
 |---|---|---|
-| 状态 | 已发布 | 即将推出 |
 | 系统 | macOS 26 及以上，Apple 芯片 | Windows 10 / 11，x64 |
-| 安装 | 打开 `HotKit-<版本>.dmg`，拖进「应用程序」 | 单个 `HotKit.exe`，不用安装 |
+| 安装 | 打开 `HotKit-<版本>.dmg`，拖进「应用程序」 | 单个 `HotKit.exe`，不用安装。第一次打开时 Windows 可能提示「已保护你的电脑」，点「更多信息」→「仍要运行」 |
 | 设置存在 | `~/Library/Application Support/HotKit/` | `%APPDATA%\HotKit\` |
 
 Mac 版第一次运行时会带你打开「辅助功能」和「输入监控」两项系统权限，听到快捷键、移动窗口都要用。
