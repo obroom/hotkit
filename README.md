@@ -65,7 +65,7 @@ Both versions check for updates and tell you when a new one is out.
 
 - **Free 30-day trial** — in the app, open Settings › About and click "Start 30-day free trial". Every feature is included;
   no card, no account.
-- **One-time licence, US$49** — one licence covers **2 computers**, Windows or Mac, and includes future updates.
+- **One-time licence, US$49** (launch price **US$29** until February 28, 2027) — one licence covers **2 computers**, Windows or Mac, and includes future updates.
   Personal and commercial use cost the same. Licence holders get **email support**.
 - After the trial ends, or without an active licence, shortcuts and the other features stop working; the settings
   window and activation stay available, and items already in your clipboard history can still be viewed and pasted.
