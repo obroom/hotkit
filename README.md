@@ -76,7 +76,9 @@ The [LICENSE](LICENSE) defines these terms precisely. Buy at [hotkit.app](https:
 
 ## Documentation
 
-The documentation is in Chinese and covers the Windows version for now. Script functions on a Mac differ slightly;
+- [How to use HotKit](https://hotkit.app/docs) — setup, default shortcuts and how-tos, for Mac and Windows
+
+The two below are in Chinese and cover the Windows version. Script functions on a Mac differ slightly;
 Settings › General › JS Scripts lists the ones available there.
 
 - [User manual](docs/用户手册.md)
