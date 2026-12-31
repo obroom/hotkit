@@ -1,0 +1,39 @@
+name: Bug report / 问题反馈
+description: Something is not working / 软件出错或不正常
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Everyone can see what you post here, so please leave out license keys, your order email address and other personal information. For license and payment questions, please email support@hotkit.app.
+
+        这里所有人都能看到，请不要贴授权码、订单邮箱等个人信息。授权和付款的问题请发邮件到 support@hotkit.app。
+  - type: textarea
+    id: problem
+    attributes:
+      label: What went wrong, and how can we reproduce it? / 出了什么问题，怎么重现？
+    validations:
+      required: true
+  - type: input
+    id: app-version
+    attributes:
+      label: App version / 软件版本
+    validations:
+      required: true
+  - type: input
+    id: os-version
+    attributes:
+      label: OS version / 系统版本
+      placeholder: Windows 11 / macOS 26
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots / 截图
+      description: Paste or drag images here / 可以直接粘贴或拖进来
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / 日志
+      description: Paste text or drag a file here / 可以粘贴文字或拖入文件

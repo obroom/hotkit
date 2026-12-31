@@ -1,0 +1,20 @@
+name: Feature request / 功能建议
+description: Suggest a new feature or an improvement / 想要新功能或改进
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Everyone can see what you post here, so please leave out license keys, your order email address and other personal information. For license and payment questions, please email support@hotkit.app.
+
+        这里所有人都能看到，请不要贴授权码、订单邮箱等个人信息。授权和付款的问题请发邮件到 support@hotkit.app。
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem do you want to solve? / 想解决什么问题？
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: How would you like it to work? / 希望怎么做？
